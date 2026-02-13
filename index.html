@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine Bubbuu ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  font-family:sans-serif;
+  background:linear-gradient(135deg,#ff4d6d,#ff8fa3,#ffc2d1);
+  overflow:hidden;
+}
+
+/* banner */
+.banner{
+  position:fixed;
+  top:-200px;
+  left:50%;
+  transform:translateX(-50%);
+  background:white;
+  color:#e60026;
+  padding:18px 28px;
+  font-size:24px;
+  font-weight:bold;
+  border-radius:14px;
+  box-shadow:0 10px 30px rgba(0,0,0,.25);
+  animation:drop 1.5s forwards;
+  z-index:5;
+}
+@keyframes drop{to{top:20px;}}
+
+/* music button */
+.music-btn{
+  position:fixed;
+  top:90px;
+  right:15px;
+  background:white;
+  border:none;
+  border-radius:30px;
+  padding:10px 14px;
+  font-size:16px;
+  cursor:pointer;
+  box-shadow:0 6px 18px rgba(0,0,0,.25);
+  z-index:6;
+}
+
+/* hearts */
+.heart{
+  position:fixed;
+  top:-10px;
+  animation:fall linear infinite;
+}
+@keyframes fall{to{transform:translateY(110vh);}}
+
+/* stage */
+.stage{
+  position:relative;
+  width:100%;
+  height:100%;
+}
+
+/* photos */
+.photo{
+  position:absolute;
+  width:38vw;
+  max-width:260px;
+  border-radius:18px;
+  box-shadow:0 12px 25px rgba(0,0,0,.25);
+  opacity:0;
+  transform:scale(.6);
+  transition:all 1.2s ease;
+}
+.photo img{
+  width:100%;
+  border-radius:18px;
+}
+
+.tl{ top:110px; left:20px; opacity:1; transform:scale(1);}
+.tr{ top:110px; right:20px; opacity:1; transform:scale(1);}
+.bl{ bottom:40px; left:20px; opacity:1; transform:scale(1);}
+.br{ bottom:40px; right:20px; opacity:1; transform:scale(1);}
+
+/* center message */
+.center-msg{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%) scale(.5);
+  font-size:34px;
+  font-weight:bold;
+  color:white;
+  text-align:center;
+  opacity:0;
+  transition:all 1s ease;
+  text-shadow:0 6px 18px rgba(0,0,0,.35);
+}
+.center-msg.show{
+  opacity:1;
+  transform:translate(-50%,-50%) scale(1);
+}
+</style>
+</head>
+
+<body>
+
+<div class="banner">❤️ HAPPY VALENTINE'S DAY BUBBUU ❤️</div>
+
+<button class="music-btn" onclick="toggleMusic()">▶️ Music</button>
+
+<audio id="bgm" loop>
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<div class="stage">
+  <div class="photo" id="p1"><img src="photo1.jpg"></div>
+  <div class="photo" id="p2"><img src="photo2.jpg"></div>
+  <div class="photo" id="p3"><img src="photo3.jpg"></div>
+  <div class="photo" id="p4"><img src="photo4.jpg"></div>
+
+  <div class="center-msg" id="msg">
+    🥂 MANY MORE TO COME ❤️
+  </div>
+</div>
+
+<script>
+/* floating hearts */
+for(let i=0;i<30;i++){
+  let h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="❤️";
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDuration=(4+Math.random()*5)+"s";
+  h.style.fontSize=(14+Math.random()*10)+"px";
+  document.body.appendChild(h);
+}
+
+/* music control */
+const music=document.getElementById("bgm");
+function toggleMusic(){
+  if(music.paused){
+    music.play();
+    event.target.innerText="⏸️ Music";
+  } else {
+    music.pause();
+    event.target.innerText="▶️ Music";
+  }
+}
+
+/* try autoplay after first click anywhere */
+document.body.addEventListener("click",()=>{
+  music.play().catch(()=>{});
+},{once:true});
+
+/* photo sequence */
+setTimeout(()=>{
+  show("p1","tl",0);
+  show("p2","tr",1500);
+  show("p3","bl",3000);
+  show("p4","br",4500);
+  setTimeout(()=>{
+    document.getElementById("msg").classList.add("show");
+  },6200);
+},1700);
+
+function show(id,cls,delay){
+  setTimeout(()=>{
+    document.getElementById(id).classList.add(cls);
+  },delay);
+}
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
